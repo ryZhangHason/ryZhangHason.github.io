@@ -17,7 +17,7 @@ layout: default
 <div id="main" role="main">
   {% include sidebar.html %}
 
-  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+  <article class="page{% if page.collection == 'publications' %} page--publication{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
@@ -27,14 +27,12 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.collection == 'publications' %}
-            <p class="publication-back-link"><a href="{{ base_path }}/#works">&larr; Back to home</a></p>
+            <p class="publication-back-link"><a href="{{ base_path }}/publications/">&larr; All publications</a> <span aria-hidden="true"> · </span> <a href="{{ base_path }}/#works">Home</a></p>
           {% endif %}
           {% if page.title %}
             <div class="publication-heading publication-heading--single">
               <h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
-              {% if page.collection == 'publications' %}
-                {% include publication_cite_controls.html publication=page %}
-              {% endif %}
+
             </div>
           {% endif %}
           {% if page.read_time %}
@@ -44,7 +42,11 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         
-        {% if page.collection == 'teaching' %}
+        {% if page.collection == 'publications' %}
+          <p class="publication-byline">{{ page.authors | join: ", " | escape }}</p>
+          <p class="publication-source">{% if page.date %}{{ page.date | date: "%Y" }}{% endif %}{% if page.venue %} <span aria-hidden="true">·</span> <em>{{ page.venue | escape }}</em>{% endif %}</p>
+          <div class="publication-paper-actions">{% if page.paperurl %}<a href="{{ page.paperurl | escape }}">Read the paper <span aria-hidden="true">↗</span></a>{% endif %}{% include publication_cite_controls.html publication=page %}</div>
+        {% elsif page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
@@ -55,9 +57,11 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.collection == 'publications' %}<h2 class="publication-abstract-heading">Abstract</h2>{% endif %}
         {{ content }}
 
-        {% if page.citation and page.paperurl %}
+        {% if page.collection == 'publications' %}
+        {% elsif page.citation and page.paperurl %}
           <p style="font-size: smaller">Citation as: {{ page.citation }} <a href="{{ page.paperurl }}" data-ga4-event="file_download" data-ga4-content-type="{{ page.collection | default: 'content' }}" data-ga4-content-id="{{ page.url | default: page.id | default: page.title }}" data-ga4-content-name="{{ page.title | strip_html | escape_once }}" data-ga4-link-type="paper"><u>{{ page.paperurl }}</u></a></p>
         {% elsif page.citation %}
           <p style="font-size: smaller">Citation as: {{ page.citation }} </p>
@@ -75,7 +79,7 @@ layout: default
 
       {% if page.share and page.collection != 'publications' %}{% include social-share.html %}{% endif %}
 
-      {% include post_pagination.html %}
+      {% unless page.collection == 'publications' %}{% include post_pagination.html %}{% endunless %}
     </div>
 
     {% if site.comments.provider and page.comments %}

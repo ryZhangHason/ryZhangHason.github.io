@@ -4,6 +4,7 @@
   const originals=[],groups=[]; let group=[],node=heading.nextElementSibling;
   while(node&&node!==contact){const next=node.nextElementSibling;if(node.tagName==='HR'){if(group.length)groups.push(group);group=[];originals.push(node);}else{group.push(node);originals.push(node);}node=next;}
   if(group.length)groups.push(group); if(!groups.length)return;
+  originals.filter(item=>item.tagName==='HR').forEach(item=>item.remove());
   const deck=document.createElement('section');deck.className='archive-deck';deck.setAttribute('aria-label','Selective works');
   deck.innerHTML='<div class="archive-deck__pin"><div class="archive-deck__masthead"><span><strong>Selective Works</strong></span><span>'+groups.length+' works</span></div><div class="archive-deck__toolbar"><span class="archive-deck__counter" aria-live="polite"></span><span class="archive-deck__scroll-hint">Scroll to read and see the next work</span></div><div class="archive-deck__stage" aria-label="Scroll the page to move through these works"></div><div class="archive-deck__footer"><span>WORKS / <b data-footer-count></b></span><div class="archive-deck__track" aria-hidden="true"><span></span></div><span class="archive-deck__scroll-hint">↑ Previous work · Next work ↓</span></div></div><div class="archive-deck__runway" aria-hidden="true"></div>';
   const pin=deck.querySelector('.archive-deck__pin'),stage=deck.querySelector('.archive-deck__stage'),runway=deck.querySelector('.archive-deck__runway');
@@ -19,6 +20,9 @@
   const updateArchiveFocus=()=>{const rect=deck.getBoundingClientRect(),pinTop=parseFloat(getComputedStyle(pin).top)||58,entryLine=Math.max(pinTop+24,window.innerHeight*.28);setArchiveFocus(rect.top<=entryLine&&rect.bottom>pinTop);};
   updateArchiveFocus();
   cards[0].classList.add('is-current');cards[0].setAttribute('aria-hidden','false');cards[0].inert=false;window.addEventListener('scroll',()=>{scheduleRender();updateArchiveFocus();},{passive:true});window.addEventListener('resize',()=>{updateArchiveFocus();measure();if(window.innerWidth>1100){clearTimeout(focusMeasureTimer);focusMeasureTimer=setTimeout(measure,700);}});cards.forEach(card=>card.querySelectorAll('img').forEach(img=>img.addEventListener('load',measure)));measure();if(document.fonts?.ready)document.fonts.ready.then(measure);
+  // Named work anchors live inside animated cards; translate them to their scroll position.
+  const goToWorkHash=()=>{const name=decodeURIComponent(location.hash.slice(1));if(!name)return;const index=cards.findIndex(card=>Array.from(card.querySelectorAll('[name], [id]')).some(el=>el.getAttribute('name')===name||el.id===name));if(index<0)return;measure();const start=deck.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(pin).top)||0);const offset=metrics.slice(0,index).reduce((sum,item)=>sum+item.step,0);window.scrollTo(0,start+offset+2);};
+  window.addEventListener('hashchange',goToWorkHash);if(location.hash)requestAnimationFrame(()=>requestAnimationFrame(goToWorkHash));
 })();
 
 (() => {

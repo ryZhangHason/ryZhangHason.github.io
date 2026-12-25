@@ -123,6 +123,11 @@ redirect_from:
 
 I am a graduate student in the Department of Politics and Public Administration, The University of Hong Kong, researching the fields of Public Management, Organization Studies, and Computational Methods in Social Science.
 
+<nav class="publication-quick-links" aria-label="Publications navigation">
+  <a href="/publications/">All publications</a>
+  <a href="#publication-list">Quick browse by title</a>
+</nav>
+
 Works
 ------
 <a name="cadres-managers"></a>
@@ -325,7 +330,7 @@ The selected works above are also presented here as a complete, readable text li
 
   </div> <!-- end of main-text-content -->
   
-  <div class="publications-sidebar">
+  <div class="publications-sidebar" id="publication-list">
     <h3>Publications</h3>
     <h4>Selective Works</h4>
     <ol>

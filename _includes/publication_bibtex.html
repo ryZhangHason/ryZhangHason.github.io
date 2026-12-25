@@ -42,7 +42,7 @@
   pages = { {{ publication.pages }} }{% endif %}{% if publication.paperurl or publication.url %},
   url = { {{ publication_url }} }{% endif %}{% if publication.arxiv %},
   eprint = { {{ publication.arxiv | replace: 'https://arxiv.org/abs/', '' | replace: 'http://arxiv.org/abs/', '' | replace: 'arXiv:', '' }} },
-  archivePrefix = { arXiv }{% endif %}{% if publication.doi %},
+  archivePrefix = { arXiv }{% endif %}{% if publication.doi contains "10." %},
   doi = { {{ publication.doi }} }{% endif %}{% if publication.abstract %},
   abstract = { {{ publication.abstract | markdownify | strip_html | strip_newlines }} }{% endif %}{% if publication.keywords %},
   keywords = { {{ publication.keywords | join: ', ' }} }{% endif %}
