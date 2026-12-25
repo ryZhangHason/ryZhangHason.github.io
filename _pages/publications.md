@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Publications"
+description: "Research articles and preprints by Ruiyu Zhang and co-authors, with abstracts, citations, and links to the original papers."
 permalink: /publications/
 author_profile: true
 ---

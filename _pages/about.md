@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "About Me - Ruiyu Zhang 张瑞瑜"
+description: "Ruiyu Zhang is a graduate student at the University of Hong Kong researching public management, organization studies, and computational methods in social science."
 author_profile: true
 redirect_from: 
   - /about/
