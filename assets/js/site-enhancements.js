@@ -22,7 +22,15 @@
   cards[0].classList.add('is-current');cards[0].setAttribute('aria-hidden','false');cards[0].inert=false;window.addEventListener('scroll',()=>{scheduleRender();updateArchiveFocus();},{passive:true});window.addEventListener('resize',()=>{updateArchiveFocus();measure();if(window.innerWidth>1100){clearTimeout(focusMeasureTimer);focusMeasureTimer=setTimeout(measure,700);}});cards.forEach(card=>card.querySelectorAll('img').forEach(img=>img.addEventListener('load',measure)));measure();if(document.fonts?.ready)document.fonts.ready.then(measure);
   // Named work anchors live inside animated cards; translate them to their scroll position.
   const goToWorkHash=()=>{const name=decodeURIComponent(location.hash.slice(1));if(!name)return;const index=cards.findIndex(card=>Array.from(card.querySelectorAll('[name], [id]')).some(el=>el.getAttribute('name')===name||el.id===name));if(index<0)return;measure();const start=deck.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(pin).top)||0);const offset=metrics.slice(0,index).reduce((sum,item)=>sum+item.step,0);window.scrollTo(0,start+offset+2);};
-  window.addEventListener('hashchange',goToWorkHash);if(location.hash)requestAnimationFrame(()=>requestAnimationFrame(goToWorkHash));
+  window.addEventListener('hashchange',goToWorkHash);
+  if(location.hash){
+    let userMoved=false;
+    ['wheel','touchstart','pointerdown','keydown'].forEach(type=>window.addEventListener(type,()=>{userMoved=true;},{once:true,passive:true}));
+    const settleHash=()=>{if(!userMoved)goToWorkHash();};
+    requestAnimationFrame(()=>requestAnimationFrame(settleHash));
+    window.addEventListener('load',()=>{settleHash();setTimeout(settleHash,800);},{once:true});
+    if(document.fonts?.ready)document.fonts.ready.then(settleHash);
+  }
 })();
 
 (() => {
