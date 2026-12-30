@@ -124,6 +124,8 @@ redirect_from:
 
 I am a graduate student in the Department of Politics and Public Administration, The University of Hong Kong, researching the fields of Public Management, Organization Studies, and Computational Methods in Social Science.
 
+<p class="recent-publication"><strong>Recent publication:</strong> <a href="/publication/facilitative-leadership-co-creation">Unpacking facilitative leadership for co-creation: an analysis of the choice of strategy</a> (2027), <em>Environmental Innovation and Societal Transitions</em>.</p>
+
 <nav class="publication-quick-links" aria-label="Publications navigation">
   <a href="/publications/">All publications</a>
   <a href="#publication-list">Quick browse by title</a>

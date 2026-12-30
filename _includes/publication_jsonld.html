@@ -11,7 +11,7 @@
   "@id": {{ canonical_url | jsonify }},
   "headline": {{ publication.title | markdownify | strip_html | strip_newlines | jsonify }},
   "name": {{ publication.title | markdownify | strip_html | strip_newlines | jsonify }},
-  "datePublished": {{ publication.date | date: "%Y-%m-%d" | jsonify }},
+  "datePublished": {% if publication.date_precision == "month" %}{{ publication.date | date: "%Y-%m" | jsonify }}{% else %}{{ publication.date | date: "%Y-%m-%d" | jsonify }}{% endif %},
   "mainEntityOfPage": {{ canonical_url | jsonify }},
   "url": {{ publication_url | jsonify }},
   {% if publication.excerpt %}
@@ -102,8 +102,8 @@
 {% else %}
 <meta name="citation_author" content="{{ site.author.name | escape_once }}">
 {% endif %}
-<meta name="citation_publication_date" content="{{ publication.date | date: '%Y/%m/%d' }}">
-<meta name="citation_date" content="{{ publication.date | date: '%Y/%m/%d' }}">
+<meta name="citation_publication_date" content="{% if publication.date_precision == 'month' %}{{ publication.date | date: '%Y/%m' }}{% else %}{{ publication.date | date: '%Y/%m/%d' }}{% endif %}">
+<meta name="citation_date" content="{% if publication.date_precision == 'month' %}{{ publication.date | date: '%Y/%m' }}{% else %}{{ publication.date | date: '%Y/%m/%d' }}{% endif %}">
 {% if publication.entry_type == 'inproceedings' or publication.entry_type == 'conference' %}
   {% if publication.booktitle or publication.venue %}<meta name="citation_conference_title" content="{{ publication.booktitle | default: publication.venue | escape_once }}">{% endif %}
 {% elsif publication.entry_type == 'phdthesis' or publication.entry_type == 'mastersthesis' %}

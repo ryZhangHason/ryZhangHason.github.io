@@ -205,7 +205,7 @@ body.is-cite-modal-open {
 
   .publication-cite__dialog {
     border-radius: 18px;
-    max-height: calc(100vh - 2rem);
+    max-height: calc(100vh - 5rem);
     padding: 1.1rem;
     top: auto;
     bottom: 1rem;
@@ -257,3 +257,6 @@ body.is-cite-modal-open {
 @media (max-width: 640px) {
   .publication-page #main { padding-right: 16px; }
 }
+
+.recent-publication a { color: #1f5fa8; }
+.recent-publication a:hover { color: #143f73; }
