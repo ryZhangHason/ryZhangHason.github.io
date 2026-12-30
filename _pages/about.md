@@ -166,7 +166,12 @@ Paired tests and mixed-effects models find improvements in citizens’ ratings o
 
  - [**Unpacking facilitative leadership for co-creation: an analysis of the choice of strategy**]({{ leadership_paper.url }}) (with Wai Fung Lam, Vivian Ho Yee Chu, Joni Askola, Marco Berger García, Carlos Navarrete, Emma Spett, and Pieter Zwaan). *Environmental Innovation and Societal Transitions*. 2027. [https://doi.org/10.1016/j.eist.2026.101214](https://doi.org/10.1016/j.eist.2026.101214) {% include publication_cite_inline.html publication=leadership_paper %}
 
-We compared 26 green co-creation initiatives across 21 countries to see how leaders help people work together. We found that sustained engagement and institution building were common across cases, while framing and empowerment varied with the setting.
+We develop a strategy-based account of facilitative leadership in co-creation, focusing on how leaders combine strategies to sustain collaboration. We find that sustained engagement and institution building often work together to support collaboration. Framing and empowerment play more selective roles, helping leaders build a shared understanding of the problem or support participation. This gives us a way to explain why leaders rely on different combinations as the conditions for co-creation change.
+
+<figure style="text-align: center; display: block; width: 100%; margin: 1.4rem auto 0.5rem;">
+  <a href="/images/leadership-strategy-tradeoffs.jpg"><img src="/images/leadership-strategy-tradeoffs.jpg" alt="Tables 5 and 6 showing strategy trade-off matrices under different preconditions and a joint frequency trade-off analysis" style="display: block; margin: 0 auto; width: 100%; height: auto;"></a>
+  <figcaption><em>Tables 5 and 6.</em> Strategy trade-offs under different preconditions and joint frequency analysis. <a href="/images/leadership-strategy-tradeoffs.jpg">View full size</a></figcaption>
+</figure>
 
 ---
 

@@ -8,7 +8,7 @@ Paired tests and mixed-effects models find improvements in citizens’ ratings o
 
  - [**Unpacking facilitative leadership for co-creation: an analysis of the choice of strategy**]({{ leadership_paper.url }}) (with Wai Fung Lam, Vivian Ho Yee Chu, Joni Askola, Marco Berger García, Carlos Navarrete, Emma Spett, and Pieter Zwaan). *Environmental Innovation and Societal Transitions*. 2027. [https://doi.org/10.1016/j.eist.2026.101214](https://doi.org/10.1016/j.eist.2026.101214)
 
-We compared 26 green co-creation initiatives across 21 countries to see how leaders help people work together. We found that sustained engagement and institution building were common across cases, while framing and empowerment varied with the setting.
+We develop a strategy-based account of facilitative leadership in co-creation, focusing on how leaders combine strategies to sustain collaboration. We find that sustained engagement and institution building often work together to support collaboration. Framing and empowerment play more selective roles, helping leaders build a shared understanding of the problem or support participation. This gives us a way to explain why leaders rely on different combinations as the conditions for co-creation change.
 
  - [**Sustainability of Small and Medium-Sized Enterprises in Hong Kong: Drivers and the Moderating Role of Social Network**]({{ sme_sustainability_paper.url }}) (with [Lin Nie](https://scholar.google.com/citations?user=u38DnlUAAAAJ&hl=en&inst=17644838422235682599) and [Wai-Fung Lam](https://scholar.google.com/citations?user=QtW4fMoAAAAJ&hl=en&inst=17644838422235682599)). *Corporate Social Responsibility and Environmental Management*. 2025. [https://doi.org/10.1002/csr.3207](https://doi.org/10.1002/csr.3207)
 
