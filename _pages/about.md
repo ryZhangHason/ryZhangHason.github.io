@@ -124,15 +124,9 @@ redirect_from:
 
 I am a graduate student in the Department of Politics and Public Administration, The University of Hong Kong, researching the fields of Public Management, Organization Studies, and Computational Methods in Social Science.
 
-<p class="recent-publication"><strong>Recent publication:</strong> <a href="/publication/facilitative-leadership-co-creation">Unpacking facilitative leadership for co-creation: an analysis of the choice of strategy</a> (2027), <em>Environmental Innovation and Societal Transitions</em>.</p>
-
-<nav class="publication-quick-links" aria-label="Publications navigation">
-  <a href="/publications/">All publications</a>
-  <a href="#publication-list">Quick browse by title</a>
-</nav>
-
 Works
 ------
+<div class="works-nav"><strong>Selective Works</strong><a href="/publications/">All Publications</a></div>
 <a name="cadres-managers"></a>
 
  - [**From Cadres to Managers: The Double-hundred Action Programme and China's State-owned Enterprise Reform**]({{ cadres_managers_paper.url }}) (with [Chengpang Lee](https://scholar.google.com/citations?user=3Gjd09kAAAAJ&hl=en&inst=17644838422235682599)). *The China Quarterly*. 2024. [https://doi.org/10.1017/S0305741024000481](https://doi.org/10.1017/S0305741024000481) {% include publication_cite_inline.html publication=cadres_managers_paper %}
@@ -339,6 +333,7 @@ The selected works above are also presented here as a complete, readable text li
     <ol>
       <li><a href="/publication/2024-01-01-from-cadres-to-managers">From Cadres to Managers: The Double-hundred Action Programme and China's State-owned Enterprise Reform</a> (2024). <em>The China Quarterly</em></li>
       <li><a href="/publication/2026-01-01-enhancing-communication-quality-between-government-and-citizens">Enhancing Communication Quality between Government and Citizens</a> (2026). <em>Information Polity</em></li>
+      <li><a href="/publication/facilitative-leadership-co-creation">Unpacking facilitative leadership for co-creation: an analysis of the choice of strategy</a> (2027). <em>Environmental Innovation and Societal Transitions</em></li>
       <li><a href="/publication/2025-01-01-sustainability-of-smes-in-hong-kong">Sustainability of Small and Medium-Sized Enterprises in Hong Kong</a> (2025). <em>Corporate Social Responsibility and Environmental Management</em></li>
       <li><a href="/publication/2026-01-01-increasingly-separate-spheres">Increasingly Separate Spheres? The Changing State Gender Discourse in China</a> (2026). <em>Frontiers in Sociology</em></li>
     </ol>
