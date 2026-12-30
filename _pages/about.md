@@ -112,6 +112,7 @@ redirect_from:
   <!-- LEFT CELL: main text -->
   <div class="main-text-content" markdown="1">
 {% assign ai_communication_paper = site.publications | where: "permalink", "/publication/2026-01-01-enhancing-communication-quality-between-government-and-citizens" | first %}
+{% assign leadership_paper = site.publications | where: "permalink", "/publication/facilitative-leadership-co-creation" | first %}
 {% assign pearl_paper = site.publications | where: "permalink", "/publication/2026-01-01-pearl-prototype-enhanced-alignment" | first %}
 {% assign separate_spheres_paper = site.publications | where: "permalink", "/publication/2026-01-01-increasingly-separate-spheres" | first %}
 {% assign critband_paper = site.publications | where: "permalink", "/publication/2026-05-18-critband" | first %}
@@ -158,6 +159,14 @@ Paired tests and mixed-effects models find improvements in citizens’ ratings o
     <em>Figure.</em> Analytical framework
   </figcaption>
 </figure>
+
+---
+
+<a name="facilitative-leadership"></a>
+
+ - [**Unpacking facilitative leadership for co-creation: an analysis of the choice of strategy**]({{ leadership_paper.url }}) (with Wai Fung Lam, Vivian Ho Yee Chu, Joni Askola, Marco Berger García, Carlos Navarrete, Emma Spett, and Pieter Zwaan). *Environmental Innovation and Societal Transitions*. 2027. [https://doi.org/10.1016/j.eist.2026.101214](https://doi.org/10.1016/j.eist.2026.101214) {% include publication_cite_inline.html publication=leadership_paper %}
+
+We compared 26 green co-creation initiatives across 21 countries to see how leaders help people work together. We found that sustained engagement and institution building were common across cases, while framing and empowerment varied with the setting.
 
 ---
 
